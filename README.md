@@ -2,17 +2,21 @@
 
 A playable study of Atari’s three-player arcade racer. Follow a car from the first turn of the wheel to the Winner’s Circle, then inspect the tables and routines behind each decision.
 
-**[Interactive technical atlas](docs/index.html)** · [Controls and experiments](docs/CONTROLS.md) · [MAME comparison](replay/README.md) · [Accuracy and limitations](docs/FIDELITY.md)
+> **[Open the interactive Super Sprint atlas](https://milkeybabes.github.io/SuperSprint/)**
+>
+> Explore all eight circuits and 98 chapters in your browser. Start with the track map, [find the item positions](https://milkeybabes.github.io/SuperSprint/#spanners) or [see how one collision check changed a race](https://milkeybabes.github.io/SuperSprint/#outcome).
+
+[Controls and experiments](docs/CONTROLS.md) · [MAME comparison](replay/README.md) · [Accuracy and limitations](docs/FIDELITY.md)
 
 ## Explore the items
 
-[Chapter 30](docs/index.html#spanners) shows the positions of spanners, traffic cones, poppers, red bonuses, oil and water on all eight circuits. Pick a site to trace the two bytes that put it on screen. Track 5 illustrates why five stored cone positions produce only four cones.
+[Chapter 30](https://milkeybabes.github.io/SuperSprint/#spanners) shows the positions of spanners, traffic cones, poppers, red bonuses, oil and water on all eight circuits. Pick a site to trace the two bytes that put it on screen. Track 5 illustrates why five stored cone positions produce only four cones.
 
 Run **launchers/traffic_cones.bat** or use `python play.py --slot 3 --hazard-stage 12 --inspect-hazards` to practise with cones and poppers. Ordinary races use the current championship stage.
 
 ## Start with the track
 
-Download the project, extract it and open **`docs/index.html`** in a browser. The complete 98-chapter atlas works offline without Python, a ROM archive or a web server. GitHub’s file viewer shows the HTML source. On GitHub Pages, the same file is the landing page when published from `/docs`.
+[Open the track viewer](https://milkeybabes.github.io/SuperSprint/) and try the steps below. To read offline, download and extract the project, then open `docs/index.html` in your browser. The atlas works without Python, a ROM archive or a web server.
 
 1. Select **Artwork** and point at a bend. Click to pin the position.
 2. Switch to **4×4 tiles**. Each square contains sixteen 8×8 pixel characters. Sixteen squares across and twelve down make a 512×384 pixel picture.
@@ -72,7 +76,7 @@ Leave the title running. The demonstration starts on Track 2, cycles through Tra
 | 7 | 0 | Ordinary circuit |
 | 8 | 7 | One sliding gate and two bridge crossings |
 
-Open [chapter 76 of the atlas](docs/index.html#idle) for frame strips from MAME. Follow Blue through all five crossings or watch the first gate on Track 5 open while its neighbours close.
+Open [chapters 75 and 76 of the atlas](https://milkeybabes.github.io/SuperSprint/#idle) for frame strips from MAME. Follow Blue through all five crossings or watch the first gate on Track 5 open while its neighbours close.
 
 A gate changes the collision map as it moves. Watch for a driver choosing the shortcut when the opening is clear. At a bridge the same bit in the road artwork hides the lower car a pixel at a time. The upper car remains visible even when both occupy the same screen coordinates. See [the playback notes](docs/FIDELITY.md) for the limits of the MAME comparison.
 
@@ -115,7 +119,7 @@ The default desktop mix feeds each one-sided engine into the opposite speaker at
 
 ## Track 5 discoveries
 
-The red signs pay the opposite amount to the number shown. See the [two recorded pickups](docs/index.html#bonus-road) for the scoreboard evidence. The gates keep moving after the cars stop. The [gate comparison](docs/Track5_gates.csv) lists the 150 observed picture changes and the timing differences.
+The red signs pay the opposite amount to the number shown. See the [two recorded pickups](https://milkeybabes.github.io/SuperSprint/#bonus-road) for the scoreboard evidence. The gates keep moving after the cars stop. The [gate comparison](docs/Track5_gates.csv) lists the 150 observed picture changes and the timing differences.
 
 ## Why one collision check matters
 
@@ -167,4 +171,4 @@ Super Sprint is an Atari Games arcade title. This independent educational projec
 
 Copy both files from [the attract logger](replay/mame/Log_attract.cmd) and [its Lua script](replay/mame/attract.lua) into the folder containing mame.exe. Run Log_attract.cmd and let the cabinet run without adding credits. Press Esc after Track 8 finishes. The logger writes SS_attract.csv in that folder. It needs no AVI or input recording. Rename an older CSV before another capture.
 
-Open [the Track 8 comparison](docs/index.html#track8trace) in Chapter 76. To check a fresh log, run `python tools/check_attract.py SS_attract.csv` from the project root with the imported assets installed. This starts a separate headless cabinet, compares 56 fields per race sample and reports the first mismatch for each field. The game runs independently of the CSV. See [the test scope](docs/FIDELITY.md#attract-log-comparison).
+Open [the Track 8 comparison](https://milkeybabes.github.io/SuperSprint/#track8trace) in Chapter 76. To check a fresh log, run `python tools/check_attract.py SS_attract.csv` from the project root with the imported assets installed. This starts a separate headless cabinet, compares 56 fields per race sample and reports the first mismatch for each field. The game runs independently of the CSV. See [the test scope](docs/FIDELITY.md#attract-log-comparison).
